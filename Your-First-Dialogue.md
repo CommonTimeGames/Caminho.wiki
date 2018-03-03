@@ -7,28 +7,33 @@ Like Caminho itself, Caminho dialogue files are written in Lua. If you've never 
 Let's start with a simple dialogue file:
 
 **hello.lua**
+```lua
+require('dialogue')
 
-    require('dialogue')
-
-    local d = Dialogue:new()
+local d = Dialogue:new()
   
-    d:add{name="a", text="Hello, World!", next="b", start=true}
-    d:add{name="b", text="Welcome to Caminho!", next="c"}
-    d:add{name="c", text="Good bye!"}
+d:add{name="a", text="Hello, World!", next="b", start=true}
+d:add{name="b", text="Welcome to Caminho!", next="c"}
+d:add{name="c", text="Good bye!"}
 
-    return d
-
+return d
+```
 Let's examine this file line by line:
 
-    require('dialogue')
+```lua
+require('dialogue')
+```
 
 This first line is always required. It imports Caminho's classes and methods, which we'll use to create dialogue data.
 
-    local d = Dialogue:new()
+```lua
+local d = Dialogue:new()
+```
 
 Next, we create a new Dialogue object. When loading our file, Caminho loads this object into memory, and uses it to run our dialogues.
-
-    d:add{name="a", text="Hello, World!", next="b", start=true}
+```lua
+d:add{name="a", text="Hello, World!", next="b", start=true}
+```
 
 Here, we add our first node. Note the four important properties that get set here:
 * **name**: A unique name for our node. When moving from node to node, Caminho looks for nodes by name.
@@ -37,17 +42,17 @@ Here, we add our first node. Note the four important properties that get set her
 * **start**: This tells Caminho that our dialogue should start with this node. Only one node should have this property.
 
 The name of this node is "a", it will show the text "Hello, World", and the node following it is node "b"
-
-    d:add{name="b", text="Welcome to Caminho!", next="c"}
-
+```lua
+d:add{name="b", text="Welcome to Caminho!", next="c"}
+```
 Here, we define node "b". It will show the text "Welcome to Caminho!", and the node following it is node "c". Starting to see a pattern here?
-
-    d:add{name="c", text="Good bye!"}
-
+```lua
+d:add{name="c", text="Good bye!"}
+```
 Here, we define node "c". It will show the text "Good bye!" No node is defined in **next**, so after this node, Caminho will end the conversation.
-
-    return d
-
+```lua
+return d
+```
 This last line is always required; when this file is read, this last line returns our dialogue to Caminho's loader so it can be processed.
 
 ## The Simulator
