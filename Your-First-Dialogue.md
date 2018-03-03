@@ -1,6 +1,6 @@
 Now that we've learned some key concepts, let's jump right into writing some dialogue.
 
-# Dialogue Files
+## Dialogue Files
 
 Like Caminho itself, Caminho dialogue files are written in Lua. If you've never written in Lua before, don't worry - it's easier than it looks!
 
@@ -50,7 +50,7 @@ Here, we define node "c". It will show the text "Good bye!" No node is defined i
 
 This last line is always required; when this file is read, this last line returns our dialogue to Caminho's loader so it can be processed.
 
-# The Simulator
+## The Simulator
 
 Now that we've written our dialogue, let's try it in the Simulator. The Simulator lets us test dialogue files outside a game, making sure they behave as expected.
 
@@ -72,5 +72,27 @@ In this example, we are going to use the Lua simulator:
 
 The simulator steps from node to node as we expect, starting at "a" ("Hello, World!"), moving to "b" ("Welcome to Caminho"), and finishing at "c" ("Good bye!")
 
+## Running Our Dialogue
 
+So now you've written an awesome game, and all that's left is to add character dialogue. It's time to integrate Caminho into our game code. This example is in Lua, but the syntax is very similar across runtimes:
+
+```lua
+require('caminho')
+
+local c = Caminho:new()
+
+function Update(delta)
+  if isPressed(Action.Talk) then
+    c:Start{name=“hello”}
+  elseif isPressed(Action.Continue) then
+    c:Continue()
+  end
+end
+
+function Draw(delta)
+  if c.status == "active" and c.current.node.text then
+    DrawText(c.current.node.text)
+  end
+end
+```
     
