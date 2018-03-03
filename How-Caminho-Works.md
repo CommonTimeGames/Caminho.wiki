@@ -84,9 +84,9 @@ This is most often used to call a method in your native runtime (C++, C#, Java, 
 
 **Function Node** - This is the most flexible (and most interesting) node of them all. It allows you to execute a function or a snippet of Lua code. The code executed can do a variety of useful things, including:
 
-Modify/inspect context variables
-Determine which node should come next
-Generate new nodes Caminho can visit
+* Modify/inspect context variables
+* Determine which node should come next
+( Generate new nodes Caminho can visit
 
 Functions are written in Lua, and have pretty much the entire language available, so the sky’s the limit!
 
