@@ -38,16 +38,16 @@ To express this more succinctly in code:
 
     c = Caminho:new()
 
-    c:Start{name=“hello”}`
+    c:Start{name=“hello”}
     print(c.current.text) -> — ‘Hello, World!’
 
-    c:Continue()`
+    c:Continue()
     print(c.current.text) -> — ‘Welcome to Caminho!’
 
-    c:Continue()`
+    c:Continue()
     print(c.current.text) -> — ‘Have a nice day!’
 
-    c:Continue()`
+    c:Continue()
     print(c.current.text) -> — ‘nil’
 
 Note that the dialogue did not have to end with node (3). We could have added yet another node (4) , or even linked back to node (1) to form a cycle. (In that case, the dialogue would continue forever, until we call End()). Caminho is pretty flexible - it will happily travel from node to node until it runs out of nodes entirely.
