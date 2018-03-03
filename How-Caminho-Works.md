@@ -60,6 +60,20 @@ There are only three rules to observe when creating a dialogue file:
 
 There are a few exceptions to these rules, but we’ll talk about that later.
 
+## Context
+
+Each instance of the Caminho engine maintains a _context_. A context is a dictionary of key-value pairs that can hold information that your game might be interested in.
+
+For example, if your game has a romance subplot, you might need to need to track the level of affection a character has for the player. You could increment this value when the player does something nice, and decrement this value when the player does something mean.
+
+    c = Caminho:new()
+    c.context.affection = 0
+
+    c.context.affection = 3
+    print(c.context.affection) -- 3
+
+When writing dialogues, you can use nodes to check, set and change context values.
+
 ## Node Types
 
 Caminho provides a variety of Nodes you can use to implement your dialogue and character logic.
@@ -91,4 +105,5 @@ This is most often used to call a method in your native runtime (C++, C#, Java, 
 Functions are written in Lua, and have pretty much the entire language available, so the sky’s the limit!
 
 **Error Node** - This is a special reserved node. If something goes wrong with script execution
-(syntax error, etc), the conversation will be ended, and the Error Node will be posted, hopefully with details on which script failed. You can clear it by calling EndDialogue.
+(syntax error, etc), the conversation will be ended, and the Error Node will be posted, hopefully with details on which script failed. You can clear it by calling End().
+
