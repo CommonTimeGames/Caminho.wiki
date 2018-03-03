@@ -91,6 +91,8 @@ function Update(delta)
     c:Start{name=“hello”}
   elseif isPressed(Action.Continue) then
     c:Continue()
+  elseif isPressed(Action.Cancel) then
+    c:End()
   end
 end
 
