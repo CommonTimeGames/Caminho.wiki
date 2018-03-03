@@ -1,5 +1,7 @@
 Now that we've learned some key concepts, let's jump right into writing some dialogue.
 
+# Dialogue Files
+
 Like Caminho itself, Caminho dialogue files are written in Lua. If you've never written in Lua before, don't worry - it's easier than it looks!
 
 Let's start with a simple dialogue file:
@@ -48,6 +50,27 @@ Here, we define node "c". It will show the text "Good bye!" No node is defined i
 
 This last line is always required; when this file is read, this last line returns our dialogue to Caminho's loader so it can be processed.
 
+# The Simulator
+
+Now that we've written our dialogue, let's try it in the Simulator. The Simulator lets us test dialogue files outside a game, making sure they behave as expected.
+
+In this example, we are going to use the Lua simulator:
+
+    $ lua run.lua hello.lua 
+
+    Loaded dialog 'hello.lua', package 'default'
+    [Text] Hello, World!
+    Press ENTER to continue...
+
+    [Text] Welcome to Caminho!
+    Press ENTER to continue...
+
+    [Text] Good bye!
+    Press ENTER to continue...
+
+    Complete!
+
+The simulator steps from node to node as we expect, starting at "a" ("Hello, World!"), moving to "b" ("Welcome to Caminho"), and finishing at "c" ("Good bye!")
 
 
     
