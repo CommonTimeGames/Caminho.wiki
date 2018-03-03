@@ -69,10 +69,15 @@ For example, if your game has a romance subplot, you might need to need to track
     c = Caminho:new()
     c.context.affection = 0
 
-    c.context.affection = 3
-    print(c.context.affection) -- 3
+    -- Give the character a flower
+    c.context.affection = c.context.affection + 1
+
+    -- Give the character a slimy frog
+    c.context.affection = c.context.affection - 1 
 
 When writing dialogues, you can use nodes to check, set and change context values.
+
+You can also change context values from your game code. For example, if you hit the character with a stick, their affection value might decrease. For more information on how to do this, check the wiki for your particular runtime (Caminho-Unity, for example)
 
 ## Node Types
 
@@ -82,28 +87,24 @@ Caminho provides a variety of Nodes you can use to implement your dialogue and c
 
 **Multi-Choice Node** - Like a Text Node, this displays a block of text to your user. However, this also presents the user with one or more choices. Each choice can be linked to a different node to continue the dialogue.
 
-When Caminho is at a Multi-Choice node, you must call Continue() with the number of a choice to be follow. For example, to select the first option, call Continue(1). For the second option, choose Continue(2). Otherwise, Caminho will not advance the dialogue.
+When Caminho is at a Multi-Choice node, you must pass the selected choice to Continue(). For example, to choose the first option, choose Continue(1). To choose the second option, choose Continue(2). If you do not supply a value, Caminho will not advance the dialogue.
 
 **Wait Node** - This node instructs the Caminho engine to wait for a specified number of seconds, then automatically continue.
 
-**Event Node** - This node does nothing on its own, but signals your game code that something interesting has happened. It’s up to your game code to do something useful with this event, then call Continue() to proceed. 
+**Event Node** - This node does nothing on its own, but signals your game code that something interesting has happened. It’s up to your game code to do something useful with this event, then call Continue() to continue the dialogue. 
 
 This is most often used to call a method in your native runtime (C++, C#, Java, etc) 
 
-**Set Value** - This node is used to set a variable in the current dialogue context.
+**Set Value** - This node is used to set a value in the current dialogue context.
 
-**Increment Value** - This node is used to increment a variable in the current dialogue context. The variable must be a numeric type for this to work.
+**Increment Value** - This node is used to increment a value in the current dialogue context. The value must be numeric.
 
-**Decrement Value** - This node is used to decrement a variable in the current dialogue context. The variable value must be a numeric type for this to work.
+**Decrement Value** - This node is used to decrement a variable in the current dialogue context. The value must be numeric.
 
-**Function Node** - This is the most flexible (and most interesting) node of them all. It allows you to execute a function or a snippet of Lua code. The code executed can do a variety of useful things, including:
+**Function Node** - This node allows you to execute some code in the Caminho engine. The code executed can do a variety of useful things, including:
 
 * Modify/inspect context variables
-* Determine which node should come next
-( Generate new nodes Caminho can visit
+* Determine which node should be visited next
 
-Functions are written in Lua, and have pretty much the entire language available, so the sky’s the limit!
-
-**Error Node** - This is a special reserved node. If something goes wrong with script execution
-(syntax error, etc), the conversation will be ended, and the Error Node will be posted, hopefully with details on which script failed. You can clear it by calling End().
-
+**Error Node** - If something goes wrong with script execution
+(syntax error, etc), the conversation will be ended, and the Error Node will be posted, with details about what went wrong.
